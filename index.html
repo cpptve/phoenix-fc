@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--navy);color:#fff;font:400 17px/1.4 Oswald,Arial,sans-serif}
-main{max-width:480px;margin:0 auto;padding:16px 20px 32px}
+main{max-width:480px;margin:0 auto;padding:16px 20px 140px}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
 .top img{width:84px;height:auto}
 .lg{display:flex;gap:6px}
@@ -156,7 +156,7 @@ const SRC_NAMES = ["Реклама Instagram","Реклама Facebook","От з
 let L = LANGS.includes(new URLSearchParams(location.search).get("lang")) ? new URLSearchParams(location.search).get("lang") : "uk";
 
 const opt = (sel, v, t) => sel.add(new Option(t, v));
-for (let a = 4; a <= 13; a++) opt(f.age, a, a);
+for (let a = 5; a <= 12; a++) opt(f.age, a, a);
 LANG_NAMES.forEach((n, i) => opt(f.lang, n, LANG_LABELS[i]));
 SRC_NAMES.forEach(n => opt(f.source, n, ""));
 f.lang.value = LANG_NAMES[LANGS.indexOf(L)];
