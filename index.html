@@ -34,6 +34,8 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
 #thanks h2{font-weight:600;font-size:26px;line-height:1.2;margin:0 0 16px}
 #thanks p{margin:0 0 12px}
 #thanks .free{color:var(--gold);font-weight:600;font-size:20px}
+.ft{margin-top:28px;text-align:center}
+.ft button{background:none;border:0;padding:8px;color:rgba(255,255,255,.55);font:400 13px Oswald,Arial,sans-serif;text-decoration:underline;cursor:pointer}
 #bar{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#1b3566;border-top:1px solid var(--gold);font-size:14px}
 #bar div{display:flex;gap:10px;margin-top:10px}
 #bar button{flex:1;height:44px;font:500 16px Oswald,Arial,sans-serif;border-radius:8px;border:1px solid var(--gold);color:var(--gold);background:none}
@@ -70,6 +72,8 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
     <p data-t="schedule"></p>
     <p class="free" data-t="free"></p>
   </div>
+
+  <footer class="ft"><button type="button" id="ckcfg" data-t="ckCfg"></button></footer>
 </main>
 
 <div id="bar" hidden>
@@ -95,7 +99,7 @@ uk:{
  srcOpts:["Реклама в Instagram","Реклама у Facebook","Від знайомих","Сюжет на ТБ","Інше"],
  consent:"Я погоджуюся на обробку моїх персональних даних Phoenix FC, щоб зі мною зв’язалися щодо запису на тренування.",
  privacy:"Політика конфіденційності",
- cookies:"Ми використовуємо cookies, щоб вимірювати ефективність реклами.", accept:"Прийняти", decline:"Відхилити",
+ cookies:"Ми використовуємо cookies, щоб вимірювати ефективність реклами.", accept:"Прийняти", decline:"Відхилити", ckCfg:"Налаштування cookies",
  thanks:"Дякуємо! Заявку вже отримано. Тренер зателефонує вам найближчим часом — зазвичай того ж дня.",
  schedule:"Тренування: вівторок і четвер · Каунас, A. Juozapavičiaus pr. 114G",
  free:"Перше тренування — безкоштовне.",
@@ -110,7 +114,7 @@ ru:{
  srcOpts:["Реклама в Instagram","Реклама в Facebook","От знакомых","Сюжет на ТВ","Другое"],
  consent:"Я соглашаюсь на обработку моих персональных данных Phoenix FC, чтобы со мной связались по поводу записи на тренировку.",
  privacy:"Политика конфиденциальности",
- cookies:"Мы используем cookies, чтобы измерять эффективность рекламы.", accept:"Принять", decline:"Отклонить",
+ cookies:"Мы используем cookies, чтобы измерять эффективность рекламы.", accept:"Принять", decline:"Отклонить", ckCfg:"Настройки cookies",
  thanks:"Спасибо! Заявка получена. Тренер позвонит вам в ближайшее время — обычно в тот же день.",
  schedule:"Тренировки: вторник и четверг · Каунас, A. Juozapavičiaus pr. 114G",
  free:"Первая тренировка — бесплатная.",
@@ -125,7 +129,7 @@ lt:{
  srcOpts:["Instagram reklama","Facebook reklama","Iš pažįstamų","Reportažas per TV","Kita"],
  consent:"Sutinku, kad Phoenix FC tvarkytų mano asmens duomenis, kad su manimi susisiektų dėl registracijos į treniruotes.",
  privacy:"Privatumo politika",
- cookies:"Naudojame slapukus reklamos efektyvumui matuoti.", accept:"Sutinku", decline:"Atsisakyti",
+ cookies:"Naudojame slapukus reklamos efektyvumui matuoti.", accept:"Sutinku", decline:"Atsisakyti", ckCfg:"Slapukų nustatymai",
  thanks:"Ačiū! Paraišką gavome. Treneris paskambins jums artimiausiu metu – dažniausiai tą pačią dieną.",
  schedule:"Treniruotės: antradieniais ir ketvirtadieniais · Kaunas, A. Juozapavičiaus pr. 114G",
  free:"Pirmoji treniruotė – nemokama.",
@@ -140,7 +144,7 @@ en:{
  srcOpts:["Instagram ad","Facebook ad","Friends","TV story","Other"],
  consent:"I agree that Phoenix FC may process my personal data to contact me about signing up for training.",
  privacy:"Privacy policy",
- cookies:"We use cookies to measure how our ads perform.", accept:"Accept", decline:"Decline",
+ cookies:"We use cookies to measure how our ads perform.", accept:"Accept", decline:"Decline", ckCfg:"Cookie settings",
  thanks:"Thank you! We’ve got your request. The coach will call you soon — usually the same day.",
  schedule:"Training: Tuesdays and Thursdays · Kaunas, A. Juozapavičiaus pr. 114G",
  free:"The first session is free.",
@@ -184,8 +188,17 @@ function pixel() {
 let ck; try { ck = localStorage.getItem("ck"); } catch (_) {}
 const save = v => { ck = v; try { localStorage.setItem("ck", v); } catch (_) {} $("#bar").hidden = true; };
 if (ck === "1") pixel(); else if (!ck) $("#bar").hidden = false;
-$("#yes").onclick = () => { save("1"); pixel(); };
-$("#no").onclick = () => save("0");
+$("#yes").onclick = () => {
+  save("1");
+  if (pxOn && window.fbq) fbq("consent", "grant");
+  else pixel();
+};
+$("#no").onclick = () => {
+  save("0");
+  if (window.fbq) fbq("consent", "revoke");
+  ["_fbp","_fbc"].forEach(n => document.cookie = n + "=;Max-Age=0;path=/");
+};
+$("#ckcfg").onclick = () => { $("#bar").hidden = false; };
 
 /* Телефон: +код и 8–15 цифр; для +370 ровно 8 цифр после кода */
 function cleanPhone(v) {
@@ -211,7 +224,7 @@ f.onsubmit = async e => {
   $("#go").disabled = true;
   try {
     await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
-    if (ck === "1") { pixel(); fbq("consent", "grant"); fbq("track", "Lead"); }
+    if (ck === "1") { if (!pxOn) pixel(); fbq("consent", "grant"); fbq("track", "Lead"); }
     showThanks();
   } catch (_) {
     alert(T[L].sendErr); $("#go").disabled = false;
