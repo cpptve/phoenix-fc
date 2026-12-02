@@ -172,12 +172,17 @@ document.querySelector(".lg").onclick = e => { if (e.target.dataset.l) setLang(e
 setLang(L);
 
 /* Meta Pixel: грузится только после «Принять» */
+let pxOn = false;
 function pixel() {
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
-  fbq("init", PIXEL_ID); fbq("track", "PageView");
+  if (pxOn) return;
+  pxOn = true;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;b.head.appendChild(t)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("consent", "grant");
+  fbq("init", PIXEL_ID);
+  fbq("track", "PageView");
 }
 let ck; try { ck = localStorage.getItem("ck"); } catch (_) {}
-const save = v => { try { localStorage.setItem("ck", v); } catch (_) {} $("#bar").hidden = true; };
+const save = v => { ck = v; try { localStorage.setItem("ck", v); } catch (_) {} $("#bar").hidden = true; };
 if (ck === "1") pixel(); else if (!ck) $("#bar").hidden = false;
 $("#yes").onclick = () => { save("1"); pixel(); };
 $("#no").onclick = () => save("0");
@@ -206,7 +211,7 @@ f.onsubmit = async e => {
   $("#go").disabled = true;
   try {
     await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
-    if (window.fbq) fbq("track", "Lead");
+    if (ck === "1") { pixel(); fbq("consent", "grant"); fbq("track", "Lead"); }
     showThanks();
   } catch (_) {
     alert(T[L].sendErr); $("#go").disabled = false;
