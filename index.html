@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phoenix FC Kaunas</title>
+<link rel="preload" href="oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(oswald-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(oswald-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(oswald-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--navy:#0F2244;--gold:#EDD07C;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--navy);color:#fff;font:400 17px/1.4 Oswald,Arial,sans-serif}
+main{max-width:480px;margin:0 auto;padding:16px 20px 32px}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.top img{width:84px;height:auto}
+.lg{display:flex;gap:6px}
+.lg button{font:500 14px Oswald,Arial,sans-serif;color:var(--gold);background:none;border:1px solid var(--gold);border-radius:8px;padding:7px 10px;min-height:36px}
+.lg button.on{background:var(--gold);color:var(--navy)}
+h1{font-weight:600;font-size:28px;line-height:1.15;margin:20px 0 8px}
+.sub{margin:0 0 24px;opacity:.8}
+label.f{display:block;margin-bottom:14px;font-size:15px;color:var(--gold)}
+input,select{display:block;width:100%;height:48px;margin-top:5px;padding:0 12px;font:400 16px Oswald,Arial,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(237,208,124,.4);border-radius:10px}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:20px 0;font-size:14px;opacity:.9}
+.ck input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--gold)}
+.ck a{color:var(--gold)}
+.btn{width:100%;height:54px;font:600 19px Oswald,Arial,sans-serif;letter-spacing:.04em;color:var(--navy);background:var(--gold);border:0;border-radius:10px}
+.btn:disabled{opacity:.5}
+#thanks{padding-top:24px}
+#thanks h2{font-weight:600;font-size:26px;line-height:1.2;margin:0 0 16px}
+#thanks p{margin:0 0 12px}
+#thanks .free{color:var(--gold);font-weight:600;font-size:20px}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#1b3566;border-top:1px solid var(--gold);font-size:14px}
+#bar div{display:flex;gap:10px;margin-top:10px}
+#bar button{flex:1;height:44px;font:500 16px Oswald,Arial,sans-serif;border-radius:8px;border:1px solid var(--gold);color:var(--gold);background:none}
+#bar #yes{background:var(--gold);color:var(--navy)}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="logo.png" alt="Phoenix FC Kaunas" width="84" height="114">
+    <div class="lg">
+      <button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="lt">LT</button><button data-l="en">EN</button>
+    </div>
+  </div>
+
+  <div id="formbox">
+    <h1 data-t="h1"></h1>
+    <p class="sub" data-t="sub"></p>
+    <form id="f" autocomplete="on">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="f"><span data-t="parent"></span><input name="parent" autocomplete="name" required></label>
+      <label class="f"><span data-t="phone"></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" value="+370 " required></label>
+      <label class="f"><span data-t="age"></span><select name="age" required><option value="">—</option></select></label>
+      <label class="f"><span data-t="child"></span><input name="child"></label>
+      <label class="f"><span data-t="lang"></span><select name="lang" required><option value="">—</option></select></label>
+      <label class="f"><span data-t="src"></span><select name="source" required><option value="">—</option></select></label>
+      <label class="ck"><input type="checkbox" required><span><span data-t="consent"></span> <a data-t="privacy" href="privacy.html" target="_blank"></a></span></label>
+      <button class="btn" id="go" data-t="btn"></button>
+    </form>
+  </div>
+
+  <div id="thanks" hidden>
+    <h2 data-t="thanks"></h2>
+    <p data-t="schedule"></p>
+    <p class="free" data-t="free"></p>
+  </div>
+</main>
+
+<div id="bar" hidden>
+  <span data-t="cookies"></span>
+  <div><button id="yes" data-t="accept"></button><button id="no" data-t="decline"></button></div>
+</div>
+
+<script>
+/* ============ НАСТРОЙКИ (вставить свои значения) ============ */
+const PIXEL_ID = "PIXEL_ID";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWtKVtb_PUzYN-qrjEoYxnh8CxkYgCiKGxc3eOWBngOmegcYROCXj6UnJqzQdZZKKt/exec";
+
+/* ============ ТЕКСТЫ ============
+   Правим только то, что внутри кавычек "...".
+   Внутри текста не ставить прямые двойные кавычки " (можно «ёлочки» и ’). */
+const T = {
+uk:{
+ h1:"Безкоштовне пробне тренування з футболу для дітей 5–12 років у Каунасі",
+ sub:"Тренують професійні футболісти. Залиште контакти — тренер зателефонує й підбере групу.",
+ btn:"Записатися на пробне",
+ parent:"Ваше ім’я", phone:"Телефон", age:"Вік дитини", child:"Ім’я дитини (необов’язково)",
+ lang:"Мова спілкування", src:"Звідки ви про нас дізналися",
+ srcOpts:["Реклама в Instagram","Реклама у Facebook","Від знайомих","Сюжет на ТБ","Інше"],
+ consent:"Я погоджуюся на обробку моїх персональних даних Phoenix FC, щоб зі мною зв’язалися щодо запису на тренування.",
+ privacy:"Політика конфіденційності",
+ cookies:"Ми використовуємо cookies, щоб вимірювати ефективність реклами.", accept:"Прийняти", decline:"Відхилити",
+ thanks:"Дякуємо! Заявку вже отримано. Тренер зателефонує вам найближчим часом — зазвичай того ж дня.",
+ schedule:"Тренування: вівторок і четвер · Каунас, A. Juozapavičiaus pr. 114G",
+ free:"Перше тренування — безкоштовне.",
+ phoneErr:"Перевірте номер телефону, наприклад +370 600 12345", sendErr:"Не вдалося надіслати. Спробуйте ще раз."
+},
+ru:{
+ h1:"Бесплатная пробная тренировка по футболу для детей 5–12 лет в Каунасе",
+ sub:"Тренируют профессиональные футболисты. Оставьте контакты — тренер позвонит и подберёт группу.",
+ btn:"Записаться на пробную",
+ parent:"Ваше имя", phone:"Телефон", age:"Возраст ребёнка", child:"Имя ребёнка (необязательно)",
+ lang:"Язык общения", src:"Откуда вы о нас узнали",
+ srcOpts:["Реклама в Instagram","Реклама в Facebook","От знакомых","Сюжет на ТВ","Другое"],
+ consent:"Я соглашаюсь на обработку моих персональных данных Phoenix FC, чтобы со мной связались по поводу записи на тренировку.",
+ privacy:"Политика конфиденциальности",
+ cookies:"Мы используем cookies, чтобы измерять эффективность рекламы.", accept:"Принять", decline:"Отклонить",
+ thanks:"Спасибо! Заявка получена. Тренер позвонит вам в ближайшее время — обычно в тот же день.",
+ schedule:"Тренировки: вторник и четверг · Каунас, A. Juozapavičiaus pr. 114G",
+ free:"Первая тренировка — бесплатная.",
+ phoneErr:"Проверьте номер телефона, например +370 600 12345", sendErr:"Не удалось отправить. Попробуйте ещё раз."
+},
+lt:{
+ h1:"Nemokama bandomoji futbolo treniruotė 5–12 metų vaikams Kaune",
+ sub:"Treniruoja profesionalūs futbolininkai. Palikite kontaktus – treneris paskambins ir parinks grupę.",
+ btn:"Užsirašyti į bandomąją",
+ parent:"Jūsų vardas", phone:"Telefonas", age:"Vaiko amžius", child:"Vaiko vardas (neprivaloma)",
+ lang:"Bendravimo kalba", src:"Kaip apie mus sužinojote",
+ srcOpts:["Instagram reklama","Facebook reklama","Iš pažįstamų","Reportažas per TV","Kita"],
+ consent:"Sutinku, kad Phoenix FC tvarkytų mano asmens duomenis, kad su manimi susisiektų dėl registracijos į treniruotes.",
+ privacy:"Privatumo politika",
+ cookies:"Naudojame slapukus reklamos efektyvumui matuoti.", accept:"Sutinku", decline:"Atsisakyti",
+ thanks:"Ačiū! Paraišką gavome. Treneris paskambins jums artimiausiu metu – dažniausiai tą pačią dieną.",
+ schedule:"Treniruotės: antradieniais ir ketvirtadieniais · Kaunas, A. Juozapavičiaus pr. 114G",
+ free:"Pirmoji treniruotė – nemokama.",
+ phoneErr:"Patikrinkite telefono numerį, pvz., +370 600 12345", sendErr:"Nepavyko išsiųsti. Bandykite dar kartą."
+},
+en:{
+ h1:"Free trial football session for kids aged 5–12 in Kaunas",
+ sub:"Coached by professional footballers. Leave your details — the coach will call you and find the right group.",
+ btn:"Book a free trial",
+ parent:"Your name", phone:"Phone", age:"Child’s age", child:"Child’s name (optional)",
+ lang:"Preferred language", src:"How did you hear about us",
+ srcOpts:["Instagram ad","Facebook ad","Friends","TV story","Other"],
+ consent:"I agree that Phoenix FC may process my personal data to contact me about signing up for training.",
+ privacy:"Privacy policy",
+ cookies:"We use cookies to measure how our ads perform.", accept:"Accept", decline:"Decline",
+ thanks:"Thank you! We’ve got your request. The coach will call you soon — usually the same day.",
+ schedule:"Training: Tuesdays and Thursdays · Kaunas, A. Juozapavičiaus pr. 114G",
+ free:"The first session is free.",
+ phoneErr:"Please check the phone number, e.g. +370 600 12345", sendErr:"Couldn’t send. Please try again."
+}};
+
+/* ============ КОД (не трогать) ============ */
+const $ = s => document.querySelector(s), f = $("#f");
+const LANGS = ["uk","ru","lt","en"];
+const LANG_NAMES = ["Украинский","Русский","Литовский","Английский"]; // в таблицу
+const LANG_LABELS = ["Українська","Русский","Lietuvių","English"];
+const SRC_NAMES = ["Реклама Instagram","Реклама Facebook","От знакомых","Сюжет на ТВ","Другое"]; // в таблицу
+let L = LANGS.includes(new URLSearchParams(location.search).get("lang")) ? new URLSearchParams(location.search).get("lang") : "uk";
+
+const opt = (sel, v, t) => sel.add(new Option(t, v));
+for (let a = 4; a <= 13; a++) opt(f.age, a, a);
+LANG_NAMES.forEach((n, i) => opt(f.lang, n, LANG_LABELS[i]));
+SRC_NAMES.forEach(n => opt(f.source, n, ""));
+f.lang.value = LANG_NAMES[LANGS.indexOf(L)];
+
+function setLang(l) {
+  L = l; document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[l][e.dataset.t]);
+  [...f.source.options].slice(1).forEach((o, i) => o.textContent = T[l].srcOpts[i]);
+  document.querySelectorAll(".lg button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+  $("[data-t=privacy]").href = "privacy.html?lang=" + l;
+}
+document.querySelector(".lg").onclick = e => { if (e.target.dataset.l) setLang(e.target.dataset.l); };
+setLang(L);
+
+/* Meta Pixel: грузится только после «Принять» */
+function pixel() {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", PIXEL_ID); fbq("track", "PageView");
+}
+let ck; try { ck = localStorage.getItem("ck"); } catch (_) {}
+const save = v => { try { localStorage.setItem("ck", v); } catch (_) {} $("#bar").hidden = true; };
+if (ck === "1") pixel(); else if (!ck) $("#bar").hidden = false;
+$("#yes").onclick = () => { save("1"); pixel(); };
+$("#no").onclick = () => save("0");
+
+/* Телефон: +код и 8–15 цифр; для +370 ровно 8 цифр после кода */
+function cleanPhone(v) {
+  const d = v.replace(/[\s\-().]/g, "");
+  return /^\+\d{8,15}$/.test(d) && (!d.startsWith("+370") || d.length === 12) ? d : null;
+}
+f.phone.oninput = () => f.phone.setCustomValidity("");
+
+const showThanks = () => { $("#formbox").hidden = true; $("#thanks").hidden = false; scrollTo(0, 0); };
+
+f.onsubmit = async e => {
+  e.preventDefault();
+  const p = cleanPhone(f.phone.value);
+  if (!p) { f.phone.setCustomValidity(T[L].phoneErr); f.phone.reportValidity(); return; }
+  if (f.website.value) return showThanks(); // honeypot: бот не получает ошибки
+  const q = new URLSearchParams(location.search);
+  const body = new URLSearchParams({
+    parent: f.parent.value.trim(), phone: p, child: f.child.value.trim(),
+    age: f.age.value, lang: f.lang.value, source: f.source.value,
+    utm_source: q.get("utm_source") || "", utm_campaign: q.get("utm_campaign") || "", utm_content: q.get("utm_content") || "",
+    ui_lang: L, website: ""
+  });
+  $("#go").disabled = true;
+  try {
+    await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
+    if (window.fbq) fbq("track", "Lead");
+    showThanks();
+  } catch (_) {
+    alert(T[L].sendErr); $("#go").disabled = false;
+  }
+};
+</script>
+</body>
+</html>
