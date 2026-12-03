@@ -34,6 +34,7 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
 #thanks h2{font-weight:600;font-size:26px;line-height:1.2;margin:0 0 16px}
 #thanks p{margin:0 0 12px}
 #thanks .free{color:var(--gold);font-weight:600;font-size:20px}
+.ig{display:flex;align-items:center;justify-content:center;width:100%;height:50px;margin-top:20px;font:600 18px Oswald,Arial,sans-serif;letter-spacing:.03em;color:var(--navy);background:var(--gold);border-radius:10px;text-decoration:none}
 .ft{margin-top:28px;text-align:center}
 .ft button{background:none;border:0;padding:8px;color:rgba(255,255,255,.55);font:400 13px Oswald,Arial,sans-serif;text-decoration:underline;cursor:pointer}
 #bar{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#1b3566;border-top:1px solid var(--gold);font-size:14px}
@@ -71,6 +72,7 @@ input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
     <h2 data-t="thanks"></h2>
     <p data-t="schedule"></p>
     <p class="free" data-t="free"></p>
+    <a class="ig" href="https://www.instagram.com/phoenix_fc_kaunas/" target="_blank" rel="noopener" data-t="ig"></a>
   </div>
 
   <footer class="ft"><button type="button" id="ckcfg" data-t="ckCfg"></button></footer>
@@ -102,7 +104,7 @@ uk:{
  cookies:"Ми використовуємо cookies, щоб вимірювати ефективність реклами.", accept:"Прийняти", decline:"Відхилити", ckCfg:"Налаштування cookies",
  thanks:"Дякуємо! Заявку вже отримано. Тренер зателефонує вам найближчим часом — зазвичай того ж дня.",
  schedule:"Тренування: вівторок і четвер · Каунас, A. Juozapavičiaus pr. 114G",
- free:"Перше тренування — безкоштовне.",
+ free:"Перше тренування — безкоштовне.", ig:"Підписатися на Instagram",
  phoneErr:"Перевірте номер телефону, наприклад +370 600 12345", sendErr:"Не вдалося надіслати. Спробуйте ще раз."
 },
 ru:{
@@ -117,7 +119,7 @@ ru:{
  cookies:"Мы используем cookies, чтобы измерять эффективность рекламы.", accept:"Принять", decline:"Отклонить", ckCfg:"Настройки cookies",
  thanks:"Спасибо! Заявка получена. Тренер позвонит вам в ближайшее время — обычно в тот же день.",
  schedule:"Тренировки: вторник и четверг · Каунас, A. Juozapavičiaus pr. 114G",
- free:"Первая тренировка — бесплатная.",
+ free:"Первая тренировка — бесплатная.", ig:"Подписаться на Instagram",
  phoneErr:"Проверьте номер телефона, например +370 600 12345", sendErr:"Не удалось отправить. Попробуйте ещё раз."
 },
 lt:{
@@ -132,7 +134,7 @@ lt:{
  cookies:"Naudojame slapukus reklamos efektyvumui matuoti.", accept:"Sutinku", decline:"Atsisakyti", ckCfg:"Slapukų nustatymai",
  thanks:"Ačiū! Paraišką gavome. Treneris paskambins jums artimiausiu metu – dažniausiai tą pačią dieną.",
  schedule:"Treniruotės: antradieniais ir ketvirtadieniais · Kaunas, A. Juozapavičiaus pr. 114G",
- free:"Pirmoji treniruotė – nemokama.",
+ free:"Pirmoji treniruotė – nemokama.", ig:"Sekti Instagram",
  phoneErr:"Patikrinkite telefono numerį, pvz., +370 600 12345", sendErr:"Nepavyko išsiųsti. Bandykite dar kartą."
 },
 en:{
@@ -147,7 +149,7 @@ en:{
  cookies:"We use cookies to measure how our ads perform.", accept:"Accept", decline:"Decline", ckCfg:"Cookie settings",
  thanks:"Thank you! We’ve got your request. The coach will call you soon — usually the same day.",
  schedule:"Training: Tuesdays and Thursdays · Kaunas, A. Juozapavičiaus pr. 114G",
- free:"The first session is free.",
+ free:"The first session is free.", ig:"Follow on Instagram",
  phoneErr:"Please check the phone number, e.g. +370 600 12345", sendErr:"Couldn’t send. Please try again."
 }};
 
